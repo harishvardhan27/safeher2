@@ -58,7 +58,7 @@ function MapClickHandler() {
   return null;
 }
 
-export default function MapComponent() {
+export default function MapComponent({ toggleRole }) {
   const { state, dispatch } = useApp();
   const [isLoading, setIsLoading] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -177,6 +177,17 @@ export default function MapComponent() {
       >
         <span className={`transform transition-transform duration-300 ${showControls ? 'rotate-180' : ''}`}>
           ▶
+        </span>
+      </button>
+
+      {/* Admin/User Toggle Button */}
+      <button
+        onClick={toggleRole}
+        className="absolute top-20 left-4 z-[1001] w-12 h-12 bg-white/95 backdrop-blur-sm rounded-xl shadow-lg border border-gray-200/50 flex items-center justify-center text-gray-700 hover:bg-white transition-all duration-300 hover:scale-105"
+        title={`Switch to ${state.user.role === 'admin' ? 'User' : 'Admin'} Mode`}
+      >
+        <span className="text-lg">
+          {state.user.role === 'admin' ? <i className="fas fa-user"></i> : <i className="fas fa-user-tie"></i>}
         </span>
       </button>
 

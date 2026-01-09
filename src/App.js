@@ -13,6 +13,9 @@ function AppContent() {
     dispatch({ type: 'SET_USER_ROLE', payload: newRole });
   };
 
+  // Pass toggleRole to components that need it
+  const componentProps = { toggleRole };
+
   return (
     <Router>
       <div className="App">
@@ -25,18 +28,21 @@ function AppContent() {
               </div>
               <h1 className="text-xl font-bold">SafeHer Navigation</h1>
             </div>
-            <div className="flex items-center gap-4">
-              <div className="glass-effect px-3 py-1 rounded-full">
+            <div className="flex items-center gap-2">
+              <div className="glass-effect px-3 py-2 rounded-full flex items-center gap-2">
                 <span className="text-sm font-medium">
-                  Mode: <span className="font-semibold capitalize">{state.user.role}</span>
+                  {state.user.role === 'admin' ? '👩‍💼 Admin Mode' : '👤 User Mode'}
                 </span>
+                <button
+                  onClick={toggleRole}
+                  className="bg-white bg-opacity-20 hover:bg-opacity-30 p-1 rounded-full transition-all duration-300"
+                  title={`Switch to ${state.user.role === 'admin' ? 'User' : 'Admin'} Mode`}
+                >
+                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M15.707 15.707a1 1 0 01-1.414 0l-5-5a1 1 0 010-1.414l5-5a1 1 0 111.414 1.414L11.414 9H17a1 1 0 110 2h-5.586l4.293 4.293a1 1 0 010 1.414z" clipRule="evenodd" />
+                  </svg>
+                </button>
               </div>
-              <button
-                onClick={toggleRole}
-                className="btn-primary px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 hover:scale-105"
-              >
-                Switch to {state.user.role === 'admin' ? 'User' : 'Admin'}
-              </button>
             </div>
           </div>
         </header>
@@ -49,14 +55,14 @@ function AppContent() {
               element={
                 state.user.role === 'admin' ? 
                 <Navigate to="/admin" replace /> : 
-                <MapComponent />
+                <MapComponent toggleRole={toggleRole} />
               } 
             />
             <Route 
               path="/admin" 
               element={
                 state.user.role === 'admin' ? 
-                <AdminPanel /> : 
+                <AdminPanel toggleRole={toggleRole} /> : 
                 <Navigate to="/" replace />
               } 
             />

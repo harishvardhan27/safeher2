@@ -14,7 +14,7 @@ function AdminMapClickHandler({ onMapClick }) {
   return null;
 }
 
-export default function AdminPanel() {
+export default function AdminPanel({ toggleRole }) {
   const { state, dispatch } = useApp();
   const [isAddingZone, setIsAddingZone] = useState(false);
   const [editingZone, setEditingZone] = useState(null);
@@ -310,7 +310,16 @@ export default function AdminPanel() {
       </div>
 
       {/* Map */}
-      <div className="flex-1">
+      <div className="flex-1 relative">
+        {/* Admin/User Toggle Button */}
+        <button
+          onClick={toggleRole}
+          className="absolute top-4 left-4 z-[1001] w-12 h-12 bg-white/95 backdrop-blur-sm rounded-xl shadow-lg border border-gray-200/50 flex items-center justify-center text-gray-700 hover:bg-white transition-all duration-300 hover:scale-105"
+          title="Switch to User Mode"
+        >
+          <span className="text-lg"><i className="fas fa-user"></i></span>
+        </button>
+        
         <MapContainer
           center={[defaultCenter.lat, defaultCenter.lng]}
           zoom={13}
