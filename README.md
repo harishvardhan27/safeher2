@@ -22,7 +22,7 @@ A production-ready React web application designed specifically for women's safet
 - **Multi-Channel Alerts**: Loud alarm sound + SMS notifications
 - **GPS Location Sharing**: Sends precise coordinates to emergency contacts
 
-### 👩‍💼 Admin Dashboard
+### 👩💼 Admin Dashboard
 - **Map-Based Zone Management**: Click-to-add unsafe zones
 - **Risk Level Configuration**: Customizable danger levels and descriptions
 - **Emergency Contact Management**: Centralized contact database
@@ -58,8 +58,8 @@ A production-ready React web application designed specifically for women's safet
 
 ### 1. Clone Repository
 ```bash
-git clone <repository-url>
-cd safeher-navigation
+git clone https://github.com/harishvardhan27/safeher2.git
+cd safeher2
 ```
 
 ### 2. Install Dependencies
